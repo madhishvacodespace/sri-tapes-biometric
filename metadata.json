@@ -1,0 +1,6 @@
+{
+  "name": "AttendX — Biometric Attendance Management System",
+  "description": "Enterprise biometric attendance management suite with dual IN/OUT terminal synchronization, employee directory, shift scheduling, leave approvals, reports, and system settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

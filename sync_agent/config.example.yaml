@@ -1,0 +1,46 @@
+# AttendX Windows Biometric Sync Agent Configuration (example — copy to config.yaml)
+cloud_api:
+  base_url: "https://your-attendx-backend.example.com"
+  ingest_path: "/api/v1/sync/ingest/"
+  # Read the Bearer token from this Windows environment variable (never hardcode tokens here)
+  agent_token_env: "ATTENDX_SYNC_AGENT_TOKEN"
+  timeout_seconds: 20
+  verify_tls: true
+  allow_insecure_localhost: false
+
+agent:
+  poll_interval_seconds: 30
+  max_retries: 4
+  retry_backoff_seconds: 3
+  checkpoint_db_path: "state/checkpoints.db"
+  log_dir: "logs"
+  timezone: "Asia/Kolkata"
+  demo_mode: true
+
+# Local LAN biometric terminals — NEVER expose these IPs or ports to the public internet
+devices:
+  - device_id: "BIO001"
+    name: "Main Entrance"
+    purpose: "IN"
+    ip_address: "192.168.1.201"
+    port: 4370
+    adapter: "MockBiometricAdapter"
+    hardware_notes:
+      model: "X2008"
+      serial_number: "BJ2C184160117"
+      platform: "ZMM200_TFT"
+      algorithm: "Finger VX10.0"
+      mac_address: "00:17:61:11:49:38"
+      firmware_version: "8.0.4.2-20160713"
+      legacy_software: "eSSL"
+      protocol_verified: false
+
+  - device_id: "BIO002"
+    name: "Main Exit"
+    purpose: "OUT"
+    ip_address: "192.168.1.202"
+    port: 4370
+    adapter: "MockBiometricAdapter"
+    hardware_notes:
+      model: "Planned second terminal (unverified)"
+      protocol_verified: false
